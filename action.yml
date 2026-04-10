@@ -1,0 +1,30 @@
+name: 'Dependency Age Check'
+description: 'Warn or fail if project dependencies are outdated beyond a threshold. Supports npm (package.json) and Python (requirements.txt).'
+author: 'stef41'
+branding:
+  icon: 'clock'
+  color: 'yellow'
+
+inputs:
+  scan-path:
+    description: 'Path to scan for dependency files'
+    required: false
+    default: '.'
+  max-age-days:
+    description: 'Maximum allowed age in days for latest version'
+    required: false
+    default: '365'
+  fail-on-outdated:
+    description: 'Fail if any dependency exceeds age threshold'
+    required: false
+    default: 'false'
+
+outputs:
+  outdated-count:
+    description: 'Number of outdated dependencies found'
+  findings-json:
+    description: 'JSON array of outdated dependencies'
+
+runs:
+  using: 'node20'
+  main: 'index.js'
